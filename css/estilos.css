@@ -1,0 +1,171 @@
+/* Estilos generales */
+
+body {
+    background-color: #F8F1E5;
+    color: #79513B;
+    font-family: Arial, sans-serif;
+    margin: 0;
+}
+
+/* Cabecera */
+
+header {
+    border-bottom: 1px solid #E3C69D;
+}
+
+.marca {
+    font-family: Georgia, serif;
+    font-size: 32px;
+    font-weight: bold;
+    color: #79513B;
+}
+
+nav a {
+    text-decoration: none;
+    color: #79513B;
+}
+
+nav a:hover {
+    color: #B85C38;
+}
+
+/* Presentación */
+
+.presentacion {
+    min-height: 65vh;
+    padding-top: 60px;
+    padding-bottom: 60px;
+}
+
+h1 {
+    font-family: Georgia, serif;
+    font-size: 48px;
+    margin-bottom: 20px;
+}
+
+.presentacion p {
+    font-size: 20px;
+    margin-bottom: 30px;
+}
+
+/* Botón principal */
+
+.boton-principal {
+    background-color: #B85C38;
+    color: white;
+    padding: 12px 25px;
+    border-radius: 6px;
+}
+
+.boton-principal:hover {
+    background-color: #95482C;
+    color: white;
+}
+
+/* Pie de página */
+
+footer {
+    text-align: center;
+    border-top: 1px solid #E3C69D;
+    padding: 20px;
+}
+
+footer p {
+    margin: 5px;
+}
+
+/* Adaptación a móviles */
+
+@media (max-width: 768px) {
+    h1 {
+        font-size: 36px;
+    }
+
+    .presentacion {
+        text-align: center;
+        padding-top: 40px;
+        padding-bottom: 40px;
+    }
+}
+/* Imagen de portada */
+
+.foto-portada {
+    width: 100%;
+    border-radius: 10px;
+    margin-top: 20px;
+}
+/* Azulejo */
+
+/* Azulejo */
+
+/* Azulejo */
+
+.cenefa {
+    height: 85px;
+    background-image: url("../img/cenefa.png");
+    background-repeat: repeat-x;
+    background-size: auto 85px;
+    background-position: center bottom;
+}
+/* Logotipo */
+
+.logo img {
+    width: 200px;
+    height: auto;
+}
+/* Botón de acceso */
+
+nav .boton-acceder {
+    background-color: #142D59;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 5px;
+}
+
+nav .boton-acceder:hover {
+    background-color: #285C88;
+    color: white;
+}
+/* Distribución de la cabecera */
+
+.cabecera {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+}
+
+.menu-central {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+}
+
+.menu-acceso {
+    justify-self: end;
+}
+/* Cabecera en móviles */
+
+@media (max-width: 768px) {
+
+    .cabecera {
+        grid-template-columns: 1fr auto;
+        gap: 15px;
+    }
+
+    .logo img {
+        width: 150px;
+    }
+
+    .menu-acceso {
+        grid-column: 2;
+        grid-row: 1;
+    }
+
+    .menu-central {
+        grid-column: 1 / -1;
+        grid-row: 2;
+        justify-content: center;
+        gap: 20px;
+        padding-bottom: 10px;
+    }
+}

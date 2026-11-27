@@ -1,5 +1,78 @@
 <?php
-
 require_once "config/conexion.php";
+?>
 
-echo "COMIDA: conexión con la base de datos realizada correctamente.";
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>COMIDA - Cultura Gastronómica</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+
+<body>
+
+    <!-- Menú -->
+ <header>
+    <div class="container cabecera">
+
+        <a href="index.php" class="logo">
+            <img src="img/logo.png" alt="COMIDA - Cultura Gastronómica">
+        </a>
+
+        <nav class="menu-central">
+            <a href="index.php">Inicio</a>
+            <a href="platos.php">Platos</a>
+            <a href="historia.php">Historia</a>
+        </nav>
+
+        <nav class="menu-acceso">
+            <a href="login.php" class="boton-acceder">Acceder</a>
+        </nav>
+
+    </div>
+</header>
+
+    <!-- Presentación -->
+    <main class="container">
+
+        <section class="presentacion row align-items-center">
+
+            <div class="col-md-6">
+
+                <h1>Mamá, ¿qué hay de comer?</h1>
+
+                <p>
+                    Recupera el sabor de casa y compártelo.
+                </p>
+
+                <a href="platos.php" class="btn boton-principal">
+                    Ver platos
+                </a>
+
+            </div>
+
+            <div class="col-md-6">
+                
+             <img src="img/berza.png" alt="Berza jerezana casera" class="img-fluid foto-portada">
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <div class="cenefa"></div>
+
+    <!-- Pie de página -->
+    <footer>
+        <p>COMIDA · Cultura Gastronómica</p>
+        <p>Jerez de la Frontera</p>
+    </footer>
+
+</body>
+</html>
