@@ -219,3 +219,22 @@ nav .boton-acceder:hover {
         font-size: 30px;
     }
 }
+/* Botón de cierre de sesión */
+.menu-acceso {
+    text-align: right;
+    padding: 12px 0;
+}
+
+.boton-cerrar {
+    background-color: #142D59;
+    color: white;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 5px;
+    margin-top: 8px;
+    font-size: 14px;
+}
+
+.boton-cerrar:hover {
+    background-color: #285C88;
+}

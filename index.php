@@ -1,5 +1,10 @@
 <?php
 require_once "config/conexion.php";
+session_start();
+// Generar un token de seguridad
+if (!isset($_SESSION["token_logout"])) {
+    $_SESSION["token_logout"] = bin2hex(random_bytes(32));
+}
 ?>
 
 <!DOCTYPE html>
@@ -11,7 +16,7 @@ require_once "config/conexion.php";
     <title>COMIDA - Cultura Gastronómica</title>
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="css/estilos.css">
+    <link rel="stylesheet" href="css/estilos.css?v=4">
 </head>
 
 <body>
@@ -31,8 +36,29 @@ require_once "config/conexion.php";
         </nav>
 
         <nav class="menu-acceso">
-            <a href="login.php" class="boton-acceder">Acceder</a>
-        </nav>
+
+    <?php if (isset($_SESSION["id_usuario"])) { ?>
+
+        <span>
+            Hola, <?php echo htmlspecialchars($_SESSION["nombre"], ENT_QUOTES, "UTF-8"); ?>
+        </span>
+
+        <form method="POST" action="logout.php">
+            <input type="hidden" name="token"
+                value="<?php echo $_SESSION["token_logout"]; ?>">
+
+            <button type="submit" class="boton-cerrar">
+                Cerrar sesión
+            </button>
+        </form>
+
+    <?php } else { ?>
+
+        <a href="login.php" class="boton-acceder">Acceder</a>
+
+    <?php } ?>
+
+</nav>
 
     </div>
 </header>
