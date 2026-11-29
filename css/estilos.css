@@ -238,3 +238,15 @@ nav .boton-acceder:hover {
 .boton-cerrar:hover {
     background-color: #285C88;
 }
+/* Adaptación del menú según el perfil en móviles */
+@media (max-width: 768px) {
+    .menu-central {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px 20px;
+    }
+
+    .menu-central a {
+        white-space: nowrap;
+    }
+}

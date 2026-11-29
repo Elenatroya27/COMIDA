@@ -1,6 +1,7 @@
 <?php
 require_once "config/conexion.php";
-session_start();
+require_once "includes/permisos.php";
+
 // Generar un token de seguridad
 if (!isset($_SESSION["token_logout"])) {
     $_SESSION["token_logout"] = bin2hex(random_bytes(32));
@@ -9,6 +10,7 @@ if (!isset($_SESSION["token_logout"])) {
 
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -16,52 +18,60 @@ if (!isset($_SESSION["token_logout"])) {
     <title>COMIDA - Cultura Gastronómica</title>
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="css/estilos.css?v=4">
+    <link rel="stylesheet" href="css/estilos.css?v=5">
 </head>
 
 <body>
 
     <!-- Menú -->
- <header>
-    <div class="container cabecera">
+    <header>
+        <div class="container cabecera">
 
-        <a href="index.php" class="logo">
-            <img src="img/logo.png" alt="COMIDA - Cultura Gastronómica">
-        </a>
+            <a href="index.php" class="logo">
+                <img src="img/logo.png" alt="COMIDA - Cultura Gastronómica">
+            </a>
 
-        <nav class="menu-central">
-            <a href="index.php">Inicio</a>
-            <a href="platos.php">Platos</a>
-            <a href="historia.php">Historia</a>
-        </nav>
+            <nav class="menu-central">
+                <a href="index.php">Inicio</a>
+                <a href="platos.php">Platos</a>
+                <a href="historia.php">Historia</a>
 
-        <nav class="menu-acceso">
+                <?php if (sesionIniciada()) { ?>
+                    <a href="mis_reservas.php">Mis reservas</a>
+                <?php } ?>
 
-    <?php if (isset($_SESSION["id_usuario"])) { ?>
+                <?php if (esCocinero()) { ?>
+                    <a href="publicar_plato.php">Publicar plato</a>
+                <?php } ?>
+            </nav>
 
-        <span>
-            Hola, <?php echo htmlspecialchars($_SESSION["nombre"], ENT_QUOTES, "UTF-8"); ?>
-        </span>
+            <nav class="menu-acceso">
 
-        <form method="POST" action="logout.php">
-            <input type="hidden" name="token"
-                value="<?php echo $_SESSION["token_logout"]; ?>">
+                <?php if (isset($_SESSION["id_usuario"])) { ?>
 
-            <button type="submit" class="boton-cerrar">
-                Cerrar sesión
-            </button>
-        </form>
+                    <span>
+                        Hola, <?php echo htmlspecialchars($_SESSION["nombre"], ENT_QUOTES, "UTF-8"); ?>
+                    </span>
 
-    <?php } else { ?>
+                    <form method="POST" action="logout.php">
+                        <input type="hidden" name="token"
+                            value="<?php echo $_SESSION["token_logout"]; ?>">
 
-        <a href="login.php" class="boton-acceder">Acceder</a>
+                        <button type="submit" class="boton-cerrar">
+                            Cerrar sesión
+                        </button>
+                    </form>
 
-    <?php } ?>
+                <?php } else { ?>
 
-</nav>
+                    <a href="login.php" class="boton-acceder">Acceder</a>
 
-    </div>
-</header>
+                <?php } ?>
+
+            </nav>
+
+        </div>
+    </header>
 
     <!-- Presentación -->
     <main class="container">
@@ -83,8 +93,8 @@ if (!isset($_SESSION["token_logout"])) {
             </div>
 
             <div class="col-md-6">
-                
-             <img src="img/berza.png" alt="Berza jerezana casera" class="img-fluid foto-portada">
+
+                <img src="img/berza.png" alt="Berza jerezana casera" class="img-fluid foto-portada">
 
             </div>
 
@@ -101,4 +111,5 @@ if (!isset($_SESSION["token_logout"])) {
     </footer>
 
 </body>
+
 </html>
