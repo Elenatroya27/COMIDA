@@ -17,6 +17,11 @@ $consulta = "SELECT platos.*, usuarios.nombre AS nombre_cocinero
 
 // Ejecutar la consulta
 $resultado = $conexion->query($consulta);
+// Recuperar el mensaje de confirmación de la reserva
+$mensaje_reserva = $_SESSION["mensaje_reserva"] ?? "";
+
+// Eliminar el mensaje después de recuperarlo
+unset($_SESSION["mensaje_reserva"]);
 
 ?>
 
@@ -33,7 +38,7 @@ $resultado = $conexion->query($consulta);
 
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
 
-    <link rel="stylesheet" href="css/estilos.css?v=7">
+    <link rel="stylesheet" href="css/estilos.css?v=8">
 </head>
 
 <body>
@@ -97,6 +102,14 @@ $resultado = $conexion->query($consulta);
             <p class="introduccion-catalogo">
                 Descubre los platos caseros que preparan tus vecinos.
             </p>
+            
+            <?php if (!empty($mensaje_reserva)) { ?>
+
+                <div class="alert alert-success" role="alert">
+                    <?php echo htmlspecialchars($mensaje_reserva); ?>
+                </div>
+
+            <?php } ?>
 
             <?php if ($resultado->num_rows > 0) { ?>
 
@@ -137,9 +150,20 @@ $resultado = $conexion->query($consulta);
                                     <?php echo $plato["raciones_disponibles"]; ?>
                                 </p>
 
-                                <button type="button" class="btn boton-principal" disabled>
-                                    Reservar
-                                </button>
+                                <?php if (sesionIniciada() && $_SESSION["id_usuario"] == $plato["id_cocinero"]) { ?>
+
+                                    <button type="button" class="btn boton-propio" disabled>
+                                        Es tu plato
+                                    </button>
+
+                                <?php } else { ?>
+
+                                    <a href="reservar.php?id=<?php echo $plato["id_plato"]; ?>"
+                                        class="btn boton-principal">
+                                        Reservar
+                                    </a>
+
+                                <?php } ?>
 
                             </article>
 
