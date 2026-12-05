@@ -24,13 +24,12 @@ if (!$id_plato || $id_plato < 1) {
 }
 
 // Consultar los datos del plato y su cocinero
-$consulta = $conexion->prepare(
-    "SELECT platos.*, usuarios.nombre AS nombre_cocinero
-     FROM platos
-     INNER JOIN usuarios
-     ON platos.id_cocinero = usuarios.id_usuario
-     WHERE platos.id_plato = ?"
-);
+$consulta = $conexion->prepare("SELECT platos.*, usuarios.nombre AS nombre_cocinero
+                                FROM platos
+                                INNER JOIN usuarios
+                                ON platos.id_cocinero = usuarios.id_usuario
+                                WHERE platos.id_plato = ?");
+
 
 $consulta->bind_param("i", $id_plato);
 $consulta->execute();
@@ -79,12 +78,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         try {
 
             // Bloquear el plato y comprobar las raciones actuales
-            $consulta = $conexion->prepare(
-                "SELECT raciones_disponibles, id_cocinero
-             FROM platos
-             WHERE id_plato = ?
-             FOR UPDATE"
-            );
+            $consulta = $conexion->prepare("SELECT raciones_disponibles, id_cocinero, precio FROM platos WHERE id_plato = ? FOR UPDATE");
 
             $consulta->bind_param("i", $id_plato);
             $consulta->execute();
@@ -103,14 +97,12 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                 $mensaje = "No se puede realizar la reserva. Comprueba las raciones disponibles.";
             } else {
 
-                // Registrar la reserva
-                $consulta = $conexion->prepare(
-                    "INSERT INTO reservas
-                (id_cliente, id_plato, cantidad, estado)
-                VALUES (?, ?, ?, 'pendiente')"
-                );
+                // Guardar el precio del plato en el momento de reservar
+                $precio_unitario = $plato_actual["precio"];
 
-                $consulta->bind_param("iii", $id_cliente, $id_plato, $cantidad);
+                $consulta = $conexion->prepare("INSERT INTO reservas (id_cliente, id_plato, cantidad, precio_unitario, estado) VALUES (?, ?, ?, ?, 'pendiente')");
+
+                $consulta->bind_param("iiid", $id_cliente, $id_plato, $cantidad, $precio_unitario);
                 $consulta->execute();
                 $consulta->close();
 
@@ -294,7 +286,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                     </strong>
                 </div>
 
-                <button type="submit" class="btn boton-principal w-100" >
+                <button type="submit" class="btn boton-principal w-100">
                     Confirmar reserva
                 </button>
 

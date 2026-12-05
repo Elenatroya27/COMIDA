@@ -394,3 +394,120 @@ nav .boton-acceder:hover {
     font-size: 13px;
     text-align: center;
 }
+/* Tarjetas de mis reservas */
+.tarjeta-reserva {
+    background-color: #FFFCF6;
+    border: 1px solid #DCC7A5;
+    border-radius: 10px;
+    padding: 25px;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.cabecera-reserva {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 15px;
+    font-size: 14px;
+}
+
+.tarjeta-reserva h2 {
+    font-family: Georgia, serif;
+    font-size: 28px;
+    margin-bottom: 15px;
+}
+
+.tarjeta-reserva .nombre-cocinero {
+    align-self: flex-start;
+}
+
+.fecha-reserva {
+    font-size: 15px;
+    margin-bottom: 15px;
+}
+
+/* Estados de las reservas */
+.estado-reserva {
+    padding: 6px 12px;
+    border-radius: 5px;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.estado-reserva.pendiente {
+    background-color: #F5E6BE;
+    color: #795510;
+}
+
+.estado-reserva.aceptada {
+    background-color: #DFEBDD;
+    color: #416A43;
+}
+
+.estado-reserva.cancelada {
+    background-color: #F3DEDC;
+    color: #963C35;
+}
+
+/* Importe total de la reserva */
+.importe-reserva {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    border-top: 1px solid #DCC7A5;
+    padding-top: 15px;
+    margin-top: auto;
+}
+
+.importe-reserva strong {
+    font-size: 25px;
+}
+
+/* Mensaje cuando no hay reservas */
+.sin-reservas {
+    background-color: #FFFCF6;
+    border: 1px solid #DCC7A5;
+    border-radius: 10px;
+    padding: 40px 20px;
+    text-align: center;
+}
+
+.sin-reservas i {
+    font-size: 45px;
+    color: #142D59;
+}
+
+.sin-reservas h2 {
+    font-family: Georgia, serif;
+    margin: 15px 0;
+}
+
+/* Adaptación de las reservas a móviles */
+@media (max-width: 768px) {
+    .pagina-reservas {
+        padding-left: 15px;
+        padding-right: 15px;
+    }
+
+    .pagina-reservas .intro-catalogo {
+        text-align: center;
+        margin-bottom: 25px;
+    }
+
+    .tarjeta-reserva {
+        padding: 20px;
+    }
+
+    .tarjeta-reserva h2 {
+        font-size: 25px;
+    }
+
+    .importe-reserva strong {
+        font-size: 22px;
+    }
+}

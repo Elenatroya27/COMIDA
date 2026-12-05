@@ -49,6 +49,7 @@ CREATE TABLE `reservas` (
   `id_cliente` int(11) NOT NULL,
   `id_plato` int(11) NOT NULL,
   `cantidad` int(11) NOT NULL CHECK (`cantidad` > 0),
+  `precio_unitario` decimal(6,2) NOT NULL CHECK (`precio_unitario` >= 0),
   `estado` enum('pendiente','aceptada','cancelada') NOT NULL DEFAULT 'pendiente',
   `fecha_reserva` datetime DEFAULT current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
