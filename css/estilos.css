@@ -511,3 +511,99 @@ nav .boton-acceder:hover {
         font-size: 22px;
     }
 }
+/* Mejorar la navegación mediante teclado */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+    outline: 3px solid #142D59;
+    outline-offset: 3px;
+}
+
+/* Mantener el color del botón al navegar con el teclado */
+.boton-principal:focus-visible {
+    background-color: #A45F40;
+    color: #FFFFFF;
+    outline: 3px solid #142D59;
+    outline-offset: 3px;
+}
+/* Página de Historia */
+.historia {
+    max-width: 900px;
+    padding: 45px 20px 60px;
+}
+
+.historia h1 {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.introduccion-historia {
+    text-align: center;
+    font-size: 20px;
+    margin-bottom: 40px;
+}
+
+.historia section {
+    background-color: #FFFCF6;
+    border: 1px solid #DCC7A5;
+    border-radius: 10px;
+    padding: 30px;
+    margin-bottom: 25px;
+}
+
+.historia h2 {
+    font-family: Georgia, serif;
+    font-size: 28px;
+    margin-bottom: 20px;
+}
+
+.historia section p {
+    line-height: 1.8;
+}
+
+/* Adaptación de Historia a móviles */
+@media (max-width: 768px) {
+    .historia {
+        padding: 30px 15px 40px;
+    }
+
+    .historia h1 {
+        font-size: 32px;
+    }
+
+    .introduccion-historia {
+        font-size: 18px;
+        margin-bottom: 25px;
+    }
+
+    .historia section {
+        padding: 20px;
+    }
+
+    .historia h2 {
+        font-size: 25px;
+    }
+}
+/* Fotografía de Historia */
+.foto-historia {
+    max-width: 450px;
+    margin: 0 auto 35px;
+    text-align: center;
+}
+
+.foto-historia img {
+    width: 100%;
+    height: auto;
+    border-radius: 10px;
+    border: 1px solid #DCC7A5;
+}
+
+.foto-historia figcaption {
+    font-family: Georgia, serif;
+    font-style: italic;
+    font-size: 18px;
+    margin-top: 15px;
+    line-height: 1.6;
+}

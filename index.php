@@ -18,7 +18,7 @@ if (!isset($_SESSION["token_logout"])) {
     <title>COMIDA - Cultura Gastronómica</title>
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="css/estilos.css?v=5">
+    <link rel="stylesheet" href="css/estilos.css?v=15">
 </head>
 
 <body>
@@ -28,7 +28,7 @@ if (!isset($_SESSION["token_logout"])) {
         <div class="container cabecera">
 
             <a href="index.php" class="logo">
-                <img src="img/logo.png" alt="COMIDA - Cultura Gastronómica">
+                <img src="img/logo.png" alt="COMIDA - Cultura Gastronómica, inicio">
             </a>
 
             <nav class="menu-central">
